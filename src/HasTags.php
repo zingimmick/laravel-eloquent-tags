@@ -136,10 +136,14 @@ trait HasTags
     }
 
     /**
-     * @param iterable<int, \Zing\LaravelEloquentTags\Tag|string>|\Illuminate\Contracts\Support\Arrayable<int, \Zing\LaravelEloquentTags\Tag|string> $values
+     * @param iterable<int, \Zing\LaravelEloquentTags\Tag|string>|\Illuminate\Contracts\Support\Arrayable<int, \Zing\LaravelEloquentTags\Tag|string>|\Zing\LaravelEloquentTags\Tag $values
      */
     protected static function parseTags(\Illuminate\Contracts\Support\Arrayable|iterable $values): Collection
     {
+        if ($values instanceof Tag) {
+            return Collection::make([$values]);
+        }
+
         return Collection::make($values)->map(
             static fn (\Illuminate\Database\Eloquent\Model|string $value): Model => self::parseTag($value)
         );
